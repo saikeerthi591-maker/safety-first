@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety First</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Alert Banner -->
+  <div class="alert-banner" id="alertBanner">🚨 SOS ACTIVE — Emergency contacts being alerted!</div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <span class="topbar-title">🛡 Safety First</span>
+    <span class="topbar-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Safe</span>
+    </span>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+
+    <!-- SOS Button -->
+    <div class="sos-section">
+      <button class="sos-btn" id="sosBtn" onclick="triggerSOS()">
+        <span class="sos-icon">⚠</span>
+        <span>SOS</span>
+      </button>
+      <div class="sos-label">Tap to activate — tap again to cancel</div>
+      <div class="sos-status" id="sosStatus"></div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="feature-grid">
+
+      <div class="feat-card active-feat" id="gpsCard" onclick="toggleFeature('gps')">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="3" fill="#D4537E"/>
+            <circle cx="8" cy="8" r="6" stroke="#D4537E" stroke-width="1" fill="none"/>
+            <line x1="8" y1="2" x2="8" y2="0" stroke="#D4537E" stroke-width="1.5"/>
+            <line x1="8" y1="16" x2="8" y2="14" stroke="#D4537E" stroke-width="1.5"/>
+            <line x1="0" y1="8" x2="2" y2="8" stroke="#D4537E" stroke-width="1.5"/>
+            <line x1="14" y1="8" x2="16" y2="8" stroke="#D4537E" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="feat-title">GPS tracking</div>
+        <div class="feat-sub">Live location sharing</div>
+        <span class="feat-badge badge-on" id="gpsBadge">Active</span>
+      </div>
+
+      <div class="feat-card" id="voiceCard" onclick="toggleFeature('voice')">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="5" y="1" width="6" height="9" rx="3" fill="#D4537E"/>
+            <path d="M2 8c0 3.3 2.7 6 6 6s6-2.7 6-6" stroke="#D4537E" stroke-width="1.2" fill="none"/>
+            <line x1="8" y1="14" x2="8" y2="16" stroke="#D4537E" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="feat-title">Voice detection</div>
+        <div class="feat-sub">"Help me" trigger</div>
+        <span class="feat-badge badge-off" id="voiceBadge">Off</span>
+      </div>
+
+      <div class="feat-card" id="recCard" onclick="toggleFeature('rec')">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="5" fill="#D4537E" opacity="0.2"/>
+            <circle cx="8" cy="8" r="3" fill="#D4537E"/>
+          </svg>
+        </div>
+        <div class="feat-title">Audio recording</div>
+        <div class="feat-sub">Evidence capture</div>
+        <span class="feat-badge badge-off" id="recBadge">Off</span>
+      </div>
+
+      <div class="feat-card active-feat" id="alertsCard" onclick="toggleFeature('alerts')">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1l1.5 4h4l-3.2 2.4 1.2 4L8 9l-3.5 2.4 1.2-4L2.5 5h4z" fill="#D4537E"/>
+          </svg>
+        </div>
+        <div class="feat-title">Alert contacts</div>
+        <div class="feat-sub">Auto SMS + location</div>
+        <span class="feat-badge badge-alert" id="alertsBadge">Enabled</span>
+      </div>
+
+    </div>
+
+    <!-- GPS Location Box -->
+    <div class="location-box" id="locationBox" style="display:none">
+      <div class="loc-row">
+        <span>📍</span>
+        <span class="loc-label">Live Location</span>
+      </div>
+      <div class="loc-coords" id="locCoords">Acquiring…</div>
+      <div class="loc-accuracy" id="locAccuracy"></div>
+      <a class="map-link" id="mapLink" href="#" target="_blank">Open in Google Maps ↗</a>
+    </div>
+
+    <!-- Voice Detection Box -->
+    <div class="voice-box" id="voiceBox">
+      <div class="voice-indicator" id="voiceIndicator">🎤</div>
+      <div>
+        <div class="voice-text">Voice Detection</div>
+        <div class="voice-sub" id="voiceStatusText">Tap the card above to enable</div>
+      </div>
+      <button class="toggle" id="voiceToggle" onclick="toggleFeature('voice')"></button>
+    </div>
+
+    <!-- Recording Box -->
+    <div class="rec-box" id="recBox">
+      <div class="rec-indicator" id="recIndicator">🔴</div>
+      <div>
+        <div class="rec-text">Audio Recording</div>
+        <div class="rec-sub" id="recStatusText">Tap the card above to enable</div>
+      </div>
+      <button class="toggle" id="recToggle" onclick="toggleFeature('rec')"></button>
+    </div>
+
+    <!-- Check-in Timer -->
+    <div class="section">
+      <div class="sec-title">Safe Check-in Timer</div>
+    </div>
+    <div class="checkin-box" id="checkinBox">
+      <div class="checkin-top">
+        <div>
+          <div class="checkin-title">🕐 I'm safe timer</div>
+          <div class="checkin-sub" id="checkinSub">Set a timer — if you don't check in, SOS fires automatically</div>
+        </div>
+        <button class="toggle" id="checkinToggle" onclick="toggleCheckin()"></button>
+      </div>
+      <div class="checkin-controls" id="checkinControls">
+        <div class="timer-row">
+          <button class="timer-btn" onclick="setCheckinMins(5)">5m</button>
+          <button class="timer-btn" onclick="setCheckinMins(10)">10m</button>
+          <button class="timer-btn" onclick="setCheckinMins(15)">15m</button>
+          <button class="timer-btn" onclick="setCheckinMins(30)">30m</button>
+        </div>
+        <div class="checkin-countdown" id="checkinCountdown"></div>
+        <button class="imsafe-btn" id="imSafeBtn" onclick="imSafe()" style="display:none">✅ I'm Safe</button>
+      </div>
+    </div>
+
+    <!-- Test Email Button -->
+    <div class="section">
+      <div class="sec-title">Test Alert</div>
+    </div>
+    <div style="padding: 0 14px 14px">
+      <button class="test-btn" onclick="testEmail()">📧 Send Test Email Alert</button>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="section">
+      <div class="sec-title">Activity Log</div>
+    </div>
+    <div class="log-box" id="logBox"></div>
+
+  </div><!-- /page-home -->
+
+  <!-- CONTACTS PAGE -->
+  <div class="page" id="page-contacts">
+    <div class="section" style="padding-top:14px">
+      <div class="sec-title">Emergency Contacts</div>
+      <div id="contactList"></div>
+
+      <!-- Add Contact Form -->
+      <div class="add-form" id="addForm" style="display:none">
+        <h4>Add Emergency Contact</h4>
+        <input class="field" id="contactName" type="text" placeholder="Full name" />
+        <input class="field" id="contactPhone" type="tel" placeholder="Phone number (e.g. +1234567890)" />
+        <div class="form-row">
+          <button class="save-btn" onclick="saveContact()">Save Contact</button>
+          <button class="cancel-btn" onclick="hideAddForm()">Cancel</button>
+        </div>
+      </div>
+
+      <button class="add-contact-btn" id="addContactBtn" onclick="showAddForm()">+ Add Emergency Contact</button>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">How Alerts Work</div>
+      <div style="background:#FBEAF0;border-radius:12px;padding:12px 14px;font-size:12px;color:#72243E;line-height:1.7">
+        When SOS is triggered:<br>
+        1. 📱 SMS with your live location is sent to all contacts<br>
+        2. 🔴 Audio recording starts automatically<br>
+        3. 🚨 Alert banner activates on screen<br>
+        4. 📍 GPS location updates continuously<br>
+        5. 📧 Email with live Google Maps link sent instantly<br>
+        6. 🕐 Check-in timer auto-fires SOS if you don't respond
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-item active-nav" id="nav-home" onclick="showPage('home')">
+      <span class="nav-icon">🏠</span>Home
+    </button>
+    <button class="nav-item" id="nav-contacts" onclick="showPage('contacts')">
+      <span class="nav-icon">👥</span>Contacts
+    </button>
+  </div>
+
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
